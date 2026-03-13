@@ -1,10 +1,12 @@
 from rest_framework import serializers
-from .models import Company, Employee
+from .models import Company, Employee, Book, Person
+
 
 class CompanySerializer(serializers.ModelSerializer):
     class Meta:
         model = Company
         fields = '__all__'
+
 
 class EmployeeSerializer(serializers.ModelSerializer):
     class Meta:
@@ -20,3 +22,15 @@ class EmployeeSerializer(serializers.ModelSerializer):
         if value < 18:
             raise serializers.ValidationError("Xodim kamida 18 yoshda bo'lishi kerak!")
         return value
+
+
+class BookSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Book
+        fields = '__all__'
+
+
+class PersonSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Person
+        fields = '__all__'
